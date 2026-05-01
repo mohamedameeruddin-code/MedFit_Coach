@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MedFit - Exercise Mode</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-on-surface": "#f1efff",
+                    "surface-container-highest": "#dfe0ff",
+                    "on-surface-variant": "#3f4943",
+                    "surface-container-high": "#e6e6ff",
+                    "tertiary-fixed": "#ffdcc4",
+                    "on-tertiary-fixed": "#2f1500",
+                    "primary-fixed-dim": "#83d7b1",
+                    "inverse-surface": "#2b2f48",
+                    "primary-container": "#0b6e4f",
+                    "tertiary-container": "#954e00",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#4fdbc8",
+                    "surface": "#fbf8ff",
+                    "surface-dim": "#d6d8f9",
+                    "on-tertiary-container": "#ffd4b5",
+                    "primary": "#00543b",
+                    "on-primary": "#ffffff",
+                    "on-background": "#161a32",
+                    "on-primary-container": "#98edc6",
+                    "inverse-primary": "#83d7b1",
+                    "surface-container-low": "#f4f2ff",
+                    "tertiary-fixed-dim": "#ffb77f",
+                    "surface-container": "#edecff",
+                    "secondary-container": "#6df5e1",
+                    "surface-tint": "#056c4d",
+                    "on-secondary-fixed": "#00201c",
+                    "on-tertiary-fixed-variant": "#6f3800",
+                    "outline": "#6f7a73",
+                    "secondary": "#006b5f",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#71f8e4",
+                    "surface-variant": "#dfe0ff",
+                    "surface-bright": "#fbf8ff",
+                    "on-surface": "#161a32",
+                    "primary-fixed": "#9ff4cc",
+                    "on-error-container": "#93000a",
+                    "outline-variant": "#bec9c1",
+                    "background": "#fbf8ff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-container": "#006f64",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed-variant": "#005139",
+                    "on-secondary-fixed-variant": "#005048",
+                    "on-primary-fixed": "#002115",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#723a00",
+                    "on-error": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin": "32px",
+                    "xl": "64px",
+                    "sm": "12px",
+                    "md": "24px",
+                    "gutter": "24px",
+                    "base": "8px",
+                    "lg": "40px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"], "body-lg": ["Inter"], "h3": ["Inter"], "h2": ["Inter"], "h1": ["Inter"], "body-sm": ["Inter"], "display": ["Inter"], "body-md": ["Inter"], "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "h3": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "h2": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "h1": ["32px", {"lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "display": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .pose-line {
+            stroke: #4fdbc8;
+            stroke-width: 3;
+            stroke-linecap: round;
+            filter: drop-shadow(0 0 8px rgba(79, 219, 200, 0.6));
+        }
+        .pose-node {
+            fill: #ffffff;
+            stroke: #006b5f;
+            stroke-width: 2;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md overflow-hidden">
+<header class="sticky top-0 z-40 flex h-16 w-full items-center justify-between px-6 bg-white/80 backdrop-blur-md border-b border-gray-200">
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-primary" data-icon="fitness_center">fitness_center</span>
+<span class="text-xl font-bold text-emerald-900 tracking-tight">MedFit</span>
+</div>
+<div class="flex items-center gap-md">
+<nav class="hidden md:flex gap-md items-center">
+<span class="text-emerald-700 font-semibold font-inter text-sm cursor-pointer">Exercises</span>
+<span class="text-slate-500 font-inter text-sm cursor-pointer hover:bg-emerald-50 transition-colors p-2 rounded-lg">Dashboard</span>
+</nav>
+<div class="h-8 w-8 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden border border-outline-variant">
+<img alt="User avatar" data-alt="Close up portrait of a clean-shaven male athlete in high-performance athletic wear looking forward with a calm professional expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCciDVPj0ilP6dfMZ5HQnb2LD-ua7WAZthIhkRMZKFYhKNgMzNCw3yf6RyKSDPyJLEHflvLeA_2tjd1ZxIm4Kzj7BcGAo2TBc2dfwZMINkLNPJzIvsl29CWaXweq6_ju_6IwtN070zJQKb-wfLxePnGb36IJs5bvf4Ca_UMLMlHN6C-NvbsL5esbIsmzjuMHhg_mRDdYwMSdYuM5sgjzQTgQqJMIfkdeMtttAmsQ6uBJ4Wa68h37ai60cFb9GD7TAn22uxibWSGqyeU"/>
+</div>
+</div>
+</header>
+<main class="relative h-[calc(100vh-64px)] w-full flex flex-col lg:flex-row">
+<div class="relative flex-1 bg-black overflow-hidden group">
+<img alt="Camera feed placeholder" class="absolute inset-0 w-full h-full object-cover opacity-60" data-alt="Wide angle interior shot of a minimalist home gym with soft natural window lighting and a wooden floor, focusing on a workout space" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSbALiaVpSyY0fdW8TreVutO5j8saxgTzKVql80b5TSmBkCD3ZWkCi5qnXZISN69iuPexnOQmkZ6s-JMKmXqPD0ve9I1aix9CIvEPPtk9RcCrvANDL-HTDk5axoW92omUQW7MxM_z1PJIm1pBd6UOH_AU8EV0y74RW_phSgWpt8QZYL_yaNoYwK-N9kd_YjWJrirDpnrOhdfQeqnc532OSxSDLf7dMMbmwJ8uEmF4jSThy3Rh1yh9Z8dCUQvZvt6I4NaQzpVe6kIWO"/>
+<svg class="absolute inset-0 w-full h-full pointer-events-none" preserveaspectratio="xMidYMid slice" viewbox="0 0 800 600">
+<line class="pose-line opacity-80" x1="400" x2="400" y1="150" y2="250"></line>
+<line class="pose-line opacity-80" x1="400" x2="350" y1="250" y2="350"></line>
+<line class="pose-line opacity-80" x1="400" x2="450" y1="250" y2="350"></line>
+<line class="pose-line opacity-80" x1="350" x2="330" y1="350" y2="480"></line>
+<line class="pose-line opacity-80" x1="450" x2="470" y1="350" y2="480"></line>
+<line class="pose-line opacity-80" x1="400" x2="320" y1="200" y2="230"></line>
+<line class="pose-line opacity-80" x1="400" x2="480" y1="200" y2="230"></line>
+<circle class="pose-node" cx="400" cy="150" r="6"></circle>
+<circle class="pose-node" cx="400" cy="250" r="6"></circle>
+<circle class="pose-node" cx="350" cy="350" r="6"></circle>
+<circle class="pose-node" cx="450" cy="350" r="6"></circle>
+<circle class="pose-node" cx="330" cy="480" r="6"></circle>
+<circle class="pose-node" cx="470" cy="480" r="6"></circle>
+</svg>
+<div class="absolute top-md left-md right-md flex justify-between items-start pointer-events-none">
+<div class="bg-black/40 backdrop-blur-md px-md py-sm rounded-xl border border-white/10 flex flex-col pointer-events-auto">
+<span class="text-white/70 font-label-sm text-label-sm uppercase tracking-widest">Current Exercise</span>
+<span class="text-white font-h2 text-h2">Overhead Press</span>
+</div>
+<div class="bg-primary-container text-on-primary-container px-md py-sm rounded-xl border border-primary/20 flex items-center gap-sm pointer-events-auto shadow-lg">
+<span class="material-symbols-outlined" data-icon="videocam">videocam</span>
+<span class="font-label-md text-label-md">LIVE AI TRACKING</span>
+</div>
+</div>
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="flex flex-col items-center">
+<div class="w-48 h-48 rounded-full border-8 border-secondary-fixed-dim/30 flex items-center justify-center relative">
+<div class="absolute inset-0 rounded-full border-8 border-secondary-fixed border-t-transparent animate-[spin_4s_linear_infinite]"></div>
+<span class="text-white font-display text-display" style="font-size: 84px;">12</span>
+</div>
+<span class="mt-sm text-secondary-fixed font-label-md text-label-md tracking-[0.2em] uppercase">Reps Done</span>
+</div>
+</div>
+<div class="absolute bottom-md left-1/2 -translate-x-1/2 flex gap-md">
+<button class="bg-error text-on-error h-14 px-lg rounded-xl flex items-center gap-sm shadow-xl hover:scale-105 transition-transform active:scale-95">
+<span class="material-symbols-outlined" data-icon="stop">stop</span>
+<span class="font-label-md text-label-md">STOP WORKOUT</span>
+</button>
+<button class="bg-primary text-on-primary h-14 px-lg rounded-xl flex items-center gap-sm shadow-xl hover:scale-105 transition-transform active:scale-95">
+<span class="material-symbols-outlined" data-icon="skip_next">skip_next</span>
+<span class="font-label-md text-label-md">NEXT EXERCISE</span>
+</button>
+</div>
+</div>
+<aside class="w-full lg:w-96 bg-white border-l border-gray-100 flex flex-col h-full">
+<div class="p-md border-b border-gray-100 bg-surface-container-low">
+<h3 class="font-h3 text-h3 text-primary mb-xs">Instructions</h3>
+<p class="text-body-sm text-slate-500 font-body-sm">Ensure posture is clinical and movements are fluid.</p>
+</div>
+<div class="flex-1 overflow-y-auto p-md space-y-md">
+<div class="bg-surface p-md rounded-xl border border-outline-variant/30">
+<div class="flex items-center justify-between mb-sm">
+<span class="text-slate-600 font-label-md text-label-md">TARGET REPS</span>
+<span class="text-primary font-h3 text-h3">15</span>
+</div>
+<div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[80%] rounded-full"></div>
+</div>
+<p class="mt-xs text-right text-slate-500 text-label-sm font-label-sm">80% complete</p>
+</div>
+<div class="space-y-sm">
+<h4 class="font-label-md text-label-md text-slate-400 uppercase tracking-wider">Step-by-step</h4>
+<div class="flex gap-sm group">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-sm">1</div>
+<div class="w-0.5 h-full bg-emerald-100"></div>
+</div>
+<div class="pb-md">
+<p class="text-body-md font-body-md text-on-background font-medium">Position feet shoulder-width apart.</p>
+<p class="text-body-sm font-body-sm text-slate-500 mt-xs">Maintain a slight bend in the knees to absorb impact.</p>
+</div>
+</div>
+<div class="flex gap-sm group">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest text-primary flex items-center justify-center font-bold text-sm">2</div>
+<div class="w-0.5 h-full bg-emerald-100"></div>
+</div>
+<div class="pb-md">
+<p class="text-body-md font-body-md text-on-background">Raise weights to shoulder level.</p>
+<p class="text-body-sm font-body-sm text-slate-500 mt-xs">Elbows should be slightly forward of the torso.</p>
+</div>
+</div>
+<div class="flex gap-sm group">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest text-primary flex items-center justify-center font-bold text-sm">3</div>
+</div>
+<div class="">
+<p class="text-body-md font-body-md text-on-background">Extend arms fully upwards.</p>
+<p class="text-body-sm font-body-sm text-slate-500 mt-xs">Exhale as you push, do not lock your elbows at the top.</p>
+</div>
+</div>
+</div>
+<div class="bg-tertiary-fixed/30 p-md rounded-xl border border-tertiary-fixed flex gap-sm">
+<span class="material-symbols-outlined text-tertiary" data-icon="info">info</span>
+<div>
+<span class="block font-label-md text-label-md text-tertiary mb-xs">COACH TIP</span>
+<p class="text-body-sm font-body-sm text-tertiary-fixed-dim">Keep your core engaged throughout the movement to protect your lower spine.</p>
+</div>
+</div>
+</div>
+<div class="p-md bg-white border-t border-gray-100">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-xs text-slate-400">
+<span class="material-symbols-outlined text-sm" data-icon="timer">timer</span>
+<span class="font-label-sm text-label-sm">ELAPSED</span>
+</div>
+<span class="font-h3 text-h3 tabular-nums">04:32</span>
+</div>
+</div>
+</aside>
+</main>
+<div class="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 h-16 flex items-center justify-around z-50">
+<div class="flex flex-col items-center text-primary">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-medium">DASHBOARD</span>
+</div>
+<div class="flex flex-col items-center text-emerald-700 font-bold">
+<span class="material-symbols-outlined" data-icon="fitness_center">fitness_center</span>
+<span class="text-[10px]">EXERCISES</span>
+</div>
+<div class="flex flex-col items-center text-slate-400">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="text-[10px]">WORKOUTS</span>
+</div>
+<div class="flex flex-col items-center text-slate-400">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-[10px]">SETTINGS</span>
+</div>
+</div>
+</body></html>

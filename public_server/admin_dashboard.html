@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MedFit Admin Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-on-surface": "#f1efff",
+                    "surface-container-highest": "#dfe0ff",
+                    "on-surface-variant": "#3f4943",
+                    "surface-container-high": "#e6e6ff",
+                    "tertiary-fixed": "#ffdcc4",
+                    "on-tertiary-fixed": "#2f1500",
+                    "primary-fixed-dim": "#83d7b1",
+                    "inverse-surface": "#2b2f48",
+                    "primary-container": "#0b6e4f",
+                    "tertiary-container": "#954e00",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#4fdbc8",
+                    "surface": "#fbf8ff",
+                    "surface-dim": "#d6d8f9",
+                    "on-tertiary-container": "#ffd4b5",
+                    "primary": "#00543b",
+                    "on-primary": "#ffffff",
+                    "on-background": "#161a32",
+                    "on-primary-container": "#98edc6",
+                    "inverse-primary": "#83d7b1",
+                    "surface-container-low": "#f4f2ff",
+                    "tertiary-fixed-dim": "#ffb77f",
+                    "surface-container": "#edecff",
+                    "secondary-container": "#6df5e1",
+                    "surface-tint": "#056c4d",
+                    "on-secondary-fixed": "#00201c",
+                    "on-tertiary-fixed-variant": "#6f3800",
+                    "outline": "#6f7a73",
+                    "secondary": "#006b5f",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#71f8e4",
+                    "surface-variant": "#dfe0ff",
+                    "surface-bright": "#fbf8ff",
+                    "on-surface": "#161a32",
+                    "primary-fixed": "#9ff4cc",
+                    "on-error-container": "#93000a",
+                    "outline-variant": "#bec9c1",
+                    "background": "#fbf8ff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-container": "#006f64",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed-variant": "#005139",
+                    "on-secondary-fixed-variant": "#005048",
+                    "on-primary-fixed": "#002115",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#723a00",
+                    "on-error": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin": "32px",
+                    "xl": "64px",
+                    "sm": "12px",
+                    "md": "24px",
+                    "gutter": "24px",
+                    "base": "8px",
+                    "lg": "40px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "h3": ["Inter"],
+                    "h2": ["Inter"],
+                    "h1": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "display": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #F5F7F6;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-background bg-[#F5F7F6]">
+<!-- Navigation Drawer -->
+<aside class="fixed left-0 top-0 hidden lg:flex flex-col h-full z-50 pt-4 bg-white dark:bg-slate-900 h-screen w-64 border-r border-gray-100 dark:border-slate-800 flat no shadows font-inter text-sm antialiased">
+<div class="px-6 mb-8">
+<span class="text-lg font-black text-emerald-900 dark:text-emerald-50">MedFit</span>
+</div>
+<div class="px-4 mb-8">
+<div class="flex items-center gap-3 p-2">
+<img alt="User avatar" class="w-10 h-10 rounded-full bg-surface-container-high" data-alt="professional headshot of a young male administrator with a friendly expression in a clean studio setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVh6q3K4MYgjlsWvGtLr_vGsdEeUbWnBXBMfd2CNlb_1hTct_J_1416oETf9JPa7B8o8Ax6b1qR3dsTCUEGxFv68U6iT0_akuO2gefVEhZzacbbrChVy5ADCn308iOV92rmZ8mZCKFrI0_eH4g68WU50VAkBll2GtxbmXMRjMJJy1VVRuchxHArlW90fgBpv07ueVj__uqkjevULN3OIqa-8PiGy9g6SdZuashpfg87DJ3J-1ZEtGN8lPJJtwq0RTYisoxerD82me2"/>
+<div class="flex flex-col">
+<span class="font-h3 text-on-surface text-sm">Alex Rivera</span>
+<span class="text-xs text-outline">MedFit Pro User</span>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-2 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-emerald-600 hover:bg-gray-50 dark:hover:bg-slate-800/50 transition-all duration-200 cursor-pointer ease-in-out transform" href="user_dashboard.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-emerald-600 hover:bg-gray-50 dark:hover:bg-slate-800/50 transition-all duration-200 cursor-pointer ease-in-out transform" href="live_exercise.html">
+<span class="material-symbols-outlined" data-icon="fitness_center">fitness_center</span>
+<span class="font-label-md">Exercises</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-emerald-600 hover:bg-gray-50 dark:hover:bg-slate-800/50 transition-all duration-200 cursor-pointer ease-in-out transform" href="workout_summary.html">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-md">Workouts</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 font-bold border-r-4 border-emerald-600 cursor-pointer ease-in-out transform" href="admin_dashboard.html">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span class="font-label-md">Admin</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-emerald-600 hover:bg-gray-50 dark:hover:bg-slate-800/50 transition-all duration-200 cursor-pointer ease-in-out transform" href="workout_plan_generator.html">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-label-md">Workout Planner</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-emerald-600 hover:bg-gray-50 dark:hover:bg-slate-800/50 transition-all duration-200 cursor-pointer ease-in-out transform" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+</nav>
+<div class="p-4 mt-auto">
+<div class="rounded-xl bg-primary-container p-4 text-on-primary-container">
+<p class="font-label-sm mb-2">System Status</p>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary-fixed animate-pulse"></div>
+<span class="text-xs font-medium">All systems operational</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="lg:ml-64 min-h-screen">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-40 flex h-16 w-full items-center justify-between px-6 bg-white/80 backdrop-blur-md shadow-sm border-b border-gray-200 dark:border-slate-800">
+<div class="flex items-center gap-4">
+<h1 class="text-xl font-bold text-emerald-900 dark:text-emerald-100 tracking-tight">Admin Console</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-lg text-sm w-64 focus:ring-2 focus:ring-primary" placeholder="Search data..." type="text"/>
+</div>
+<button class="p-2 hover:bg-emerald-50 transition-colors rounded-full text-emerald-800">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-emerald-100">
+<img alt="User profile picture" data-alt="close-up of a smiling professional person with dark hair and glasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtC38t3ZKwx2IjzEK8MgdGZid7uQT-_a2J22xbrgkWw8R-E4VHyAo6JsBLqiOCAFwh1HgFJ3WSs01_e5fhvqpuMJRMfjMg-98g4SIJ4Ljj4t0-cHAqqU23dGrWr1anX_QtvitPCsRCfsshNe3nVO2Pvy5vBHk5dNslOBJWifKZ6OcjBUwM859qGh3rQQcDjxIqQxxdgUwC7evqJPhdBppBda34F4buUfb7AMwygY5HJOiuTlNa9ACmATffee6WjCUnGungefdA0_up"/>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="p-8 space-y-8">
+<!-- Quick Stats Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="bg-white p-md rounded-xl shadow-[0px_4px_20px_rgba(31,41,55,0.05)] flex flex-col justify-between border border-gray-100">
+<div class="flex justify-between items-start">
+<span class="text-outline font-label-md">TOTAL USERS</span>
+<div class="p-2 bg-primary-fixed rounded-lg text-primary">
+<span class="material-symbols-outlined text-sm" data-icon="group">group</span>
+</div>
+</div>
+<div class="mt-4">
+<h2 class="font-h1 text-on-surface">12,842</h2>
+<div class="flex items-center gap-1 text-emerald-600 text-xs font-medium mt-1">
+<span class="material-symbols-outlined text-xs" data-icon="trending_up">trending_up</span>
+<span>+12.5% vs last month</span>
+</div>
+</div>
+</div>
+<div class="bg-white p-md rounded-xl shadow-[0px_4px_20px_rgba(31,41,55,0.05)] flex flex-col justify-between border border-gray-100">
+<div class="flex justify-between items-start">
+<span class="text-outline font-label-md">ACTIVE SESSIONS</span>
+<div class="p-2 bg-secondary-container rounded-lg text-secondary">
+<span class="material-symbols-outlined text-sm" data-icon="bolt">bolt</span>
+</div>
+</div>
+<div class="mt-4">
+<h2 class="font-h1 text-on-surface">1,204</h2>
+<div class="flex items-center gap-1 text-emerald-600 text-xs font-medium mt-1">
+<span class="material-symbols-outlined text-xs" data-icon="circle" style="font-variation-settings: 'FILL' 1;">circle</span>
+<span>Live tracking now</span>
+</div>
+</div>
+</div>
+<div class="bg-white p-md rounded-xl shadow-[0px_4px_20px_rgba(31,41,55,0.05)] flex flex-col justify-between border border-gray-100">
+<div class="flex justify-between items-start">
+<span class="text-outline font-label-md">COMPLETED WORKOUTS</span>
+<div class="p-2 bg-tertiary-fixed rounded-lg text-tertiary">
+<span class="material-symbols-outlined text-sm" data-icon="check_circle">check_circle</span>
+</div>
+</div>
+<div class="mt-4">
+<h2 class="font-h1 text-on-surface">45.2k</h2>
+<div class="flex items-center gap-1 text-emerald-600 text-xs font-medium mt-1">
+<span class="material-symbols-outlined text-xs" data-icon="expand_less">expand_less</span>
+<span>High engagement today</span>
+</div>
+</div>
+</div>
+<div class="bg-white p-md rounded-xl shadow-[0px_4px_20px_rgba(31,41,55,0.05)] flex flex-col justify-between border border-gray-100">
+<div class="flex justify-between items-start">
+<span class="text-outline font-label-md">ANALYTICS SCORE</span>
+<div class="p-2 bg-surface-container-highest rounded-lg text-primary">
+<span class="material-symbols-outlined text-sm" data-icon="insights">insights</span>
+</div>
+</div>
+<div class="mt-4">
+<h2 class="font-h1 text-on-surface">98.2%</h2>
+<div class="flex items-center gap-1 text-emerald-600 text-xs font-medium mt-1">
+<span class="material-symbols-outlined text-xs" data-icon="verified">verified</span>
+<span>Optimal performance</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Table Section -->
+<section class="bg-white rounded-xl shadow-[0px_4px_20px_rgba(31,41,55,0.05)] border border-gray-100 overflow-hidden">
+<!-- Table Header & Filters -->
+<div class="p-6 border-b border-gray-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h3 class="font-h2 text-on-surface">User Management</h3>
+<p class="text-body-sm text-outline">Manage and monitor all MedFit platform members.</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors text-sm font-medium">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+                            Filter
+                        </button>
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors text-sm font-medium">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+                            Export
+                        </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-lg hover:opacity-90 transition-opacity text-sm font-medium shadow-sm">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                            Add User
+                        </button>
+</div>
+</div>
+<!-- Data Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-lowest">
+<th class="px-6 py-4 font-label-md text-outline uppercase tracking-wider">User Name</th>
+<th class="px-6 py-4 font-label-md text-outline uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 font-label-md text-outline uppercase tracking-wider">Workout Progress</th>
+<th class="px-6 py-4 font-label-md text-outline uppercase tracking-wider">Last Active</th>
+<th class="px-6 py-4 font-label-md text-outline uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody id="userTableBody" class="divide-y divide-gray-100">
+    <!-- Dynamically Populated -->
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-6 border-t border-gray-100 flex items-center justify-between">
+<p class="text-body-sm text-outline">Showing 1-4 of 1,284 users</p>
+<div class="flex items-center gap-2">
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-surface-container-low disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-primary text-on-primary font-medium text-sm flex items-center justify-center">1</button>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container-low text-on-surface font-medium text-sm flex items-center justify-center">2</button>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container-low text-on-surface font-medium text-sm flex items-center justify-center">3</button>
+<span class="px-1 text-outline">...</span>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container-low text-on-surface font-medium text-sm flex items-center justify-center">12</button>
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Bottom Row: Analytics & Insights -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Activity Chart Placeholder -->
+<div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-[0px_4px_20px_rgba(31,41,55,0.05)] border border-gray-100">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-h3 text-on-surface">Platform Growth</h3>
+<select class="bg-surface-container-low border-none rounded-lg text-xs font-medium py-1 px-3">
+<option>Last 30 Days</option>
+<option>Last Quarter</option>
+</select>
+</div>
+<div class="h-64 relative flex items-end justify-between gap-2 pt-4">
+<div class="flex-1 bg-primary-fixed-dim rounded-t-lg hover:bg-primary transition-colors cursor-pointer group relative" style="height: 40%">
+<span class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity">4.2k</span>
+</div>
+<div class="flex-1 bg-primary-fixed-dim rounded-t-lg hover:bg-primary transition-colors cursor-pointer group relative" style="height: 60%">
+<span class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity">6.1k</span>
+</div>
+<div class="flex-1 bg-primary-fixed-dim rounded-t-lg hover:bg-primary transition-colors cursor-pointer group relative" style="height: 55%">
+<span class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity">5.8k</span>
+</div>
+<div class="flex-1 bg-primary-fixed-dim rounded-t-lg hover:bg-primary transition-colors cursor-pointer group relative" style="height: 80%">
+<span class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity">8.4k</span>
+</div>
+<div class="flex-1 bg-primary rounded-t-lg cursor-pointer group relative" style="height: 100%">
+<span class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity">10.2k</span>
+</div>
+<div class="flex-1 bg-primary-fixed-dim rounded-t-lg hover:bg-primary transition-colors cursor-pointer group relative" style="height: 70%">
+<span class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity">7.2k</span>
+</div>
+<div class="flex-1 bg-primary-fixed-dim rounded-t-lg hover:bg-primary transition-colors cursor-pointer group relative" style="height: 90%">
+<span class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-surface text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity">9.1k</span>
+</div>
+</div>
+<div class="flex justify-between mt-4 px-1 text-[10px] font-bold text-outline uppercase tracking-widest">
+<span>Mon</span>
+<span>Tue</span>
+<span>Wed</span>
+<span>Thu</span>
+<span>Fri</span>
+<span>Sat</span>
+<span>Sun</span>
+</div>
+</div>
+<!-- System Health/Logs -->
+<div class="bg-white p-6 rounded-xl shadow-[0px_4px_20px_rgba(31,41,55,0.05)] border border-gray-100">
+<h3 class="font-h3 text-on-surface mb-6">Recent Events</h3>
+<div class="space-y-6">
+<div class="flex gap-4">
+<div class="w-2 h-2 rounded-full bg-emerald-500 mt-1.5 shrink-0"></div>
+<div>
+<p class="text-sm font-semibold text-on-surface">New Workout Published</p>
+<p class="text-xs text-outline">"H.I.I.T Core Blaster" added to library</p>
+<p class="text-[10px] font-medium text-on-surface-variant mt-1">12:45 PM</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-2 h-2 rounded-full bg-amber-500 mt-1.5 shrink-0"></div>
+<div>
+<p class="text-sm font-semibold text-on-surface">High Server Load</p>
+<p class="text-xs text-outline">Spike in concurrent workout sessions</p>
+<p class="text-[10px] font-medium text-on-surface-variant mt-1">10:30 AM</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-2 h-2 rounded-full bg-blue-500 mt-1.5 shrink-0"></div>
+<div>
+<p class="text-sm font-semibold text-on-surface">Admin Backup Complete</p>
+<p class="text-xs text-outline">Weekly database snapshot archived</p>
+<p class="text-[10px] font-medium text-on-surface-variant mt-1">04:00 AM</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-2 h-2 rounded-full bg-emerald-500 mt-1.5 shrink-0"></div>
+<div>
+<p class="text-sm font-semibold text-on-surface">Security Patch Applied</p>
+<p class="text-xs text-outline">V2.4.1 deployment successful</p>
+<p class="text-[10px] font-medium text-on-surface-variant mt-1">Yesterday</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-2 text-primary font-bold text-sm hover:bg-emerald-50 rounded-lg transition-colors">View All Logs</button>
+</div>
+</section>
+</div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    try {
+        const response = await fetch('/api/users');
+        const users = await response.json();
+        const tableBody = document.getElementById('userTableBody');
+        
+        tableBody.innerHTML = '';
+        users.forEach(user => {
+            const tr = document.createElement('tr');
+            tr.className = 'hover:bg-surface-container-low transition-colors group';
+            tr.innerHTML = `
+                <td class="px-6 py-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center font-bold text-emerald-800">
+                            ${user.name.charAt(0)}
+                        </div>
+                        <div>
+                            <p class="font-body-md font-semibold text-on-surface">${user.name}</p>
+                            <p class="text-xs text-outline">${user.email}</p>
+                        </div>
+                    </div>
+                </td>
+                <td class="px-6 py-4">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                        Active
+                    </span>
+                </td>
+                <td class="px-6 py-4">
+                    <div class="w-full max-w-[140px]">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-medium text-on-surface">75%</span>
+                        </div>
+                        <div class="w-full bg-gray-100 rounded-full h-2">
+                            <div class="bg-primary h-2 rounded-full" style="width: 75%"></div>
+                        </div>
+                    </div>
+                </td>
+                <td class="px-6 py-4 text-body-sm text-on-surface-variant">Just now</td>
+                <td class="px-6 py-4 text-right">
+                    <button onclick="window.location.href='user_detail.html?id=${user.id}'" class="p-2 text-outline hover:text-primary transition-colors">
+                        <span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+                    </button>
+                </td>
+            `;
+            tableBody.appendChild(tr);
+        });
+    } catch(e) {
+        console.error('Error loading users:', e);
+    }
+});
+</script>
+</body></html>

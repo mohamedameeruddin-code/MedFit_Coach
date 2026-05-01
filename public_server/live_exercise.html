@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MedFit - Exercise Mode</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
+<script src="fatigue_detection.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-on-surface": "#f1efff",
+                    "surface-container-highest": "#dfe0ff",
+                    "on-surface-variant": "#3f4943",
+                    "surface-container-high": "#e6e6ff",
+                    "tertiary-fixed": "#ffdcc4",
+                    "on-tertiary-fixed": "#2f1500",
+                    "primary-fixed-dim": "#83d7b1",
+                    "inverse-surface": "#2b2f48",
+                    "primary-container": "#0b6e4f",
+                    "tertiary-container": "#954e00",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#4fdbc8",
+                    "surface": "#fbf8ff",
+                    "surface-dim": "#d6d8f9",
+                    "on-tertiary-container": "#ffd4b5",
+                    "primary": "#00543b",
+                    "on-primary": "#ffffff",
+                    "on-background": "#161a32",
+                    "on-primary-container": "#98edc6",
+                    "inverse-primary": "#83d7b1",
+                    "surface-container-low": "#f4f2ff",
+                    "tertiary-fixed-dim": "#ffb77f",
+                    "surface-container": "#edecff",
+                    "secondary-container": "#6df5e1",
+                    "surface-tint": "#056c4d",
+                    "on-secondary-fixed": "#00201c",
+                    "on-tertiary-fixed-variant": "#6f3800",
+                    "outline": "#6f7a73",
+                    "secondary": "#006b5f",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#71f8e4",
+                    "surface-variant": "#dfe0ff",
+                    "surface-bright": "#fbf8ff",
+                    "on-surface": "#161a32",
+                    "primary-fixed": "#9ff4cc",
+                    "on-error-container": "#93000a",
+                    "outline-variant": "#bec9c1",
+                    "background": "#fbf8ff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-container": "#006f64",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed-variant": "#005139",
+                    "on-secondary-fixed-variant": "#005048",
+                    "on-primary-fixed": "#002115",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#723a00",
+                    "on-error": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin": "32px",
+                    "xl": "64px",
+                    "sm": "12px",
+                    "md": "24px",
+                    "gutter": "24px",
+                    "base": "8px",
+                    "lg": "40px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"], "body-lg": ["Inter"], "h3": ["Inter"], "h2": ["Inter"], "h1": ["Inter"], "body-sm": ["Inter"], "display": ["Inter"], "body-md": ["Inter"], "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "h3": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "h2": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "h1": ["32px", {"lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "display": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .pose-line {
+            stroke: #4fdbc8;
+            stroke-width: 4;
+            stroke-linecap: round;
+            filter: drop-shadow(0 0 10px rgba(79, 219, 200, 0.8));
+        }
+        .pose-node {
+            fill: #ffffff;
+            stroke: #006b5f;
+            stroke-width: 3;
+            filter: drop-shadow(0 0 5px rgba(0, 107, 95, 0.4));
+        }
+        .pulse-feedback {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.85; transform: scale(1.02); }
+        }
+    </style>
+<style>
+        body {
+          min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-hidden">
+<header class="sticky top-0 z-40 flex h-16 w-full items-center justify-between px-6 bg-white/80 backdrop-blur-md border-b border-gray-200">
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-primary" data-icon="fitness_center">fitness_center</span>
+<span class="text-xl font-bold text-emerald-900 tracking-tight">MedFit</span>
+</div>
+<div class="flex items-center gap-md">
+<nav class="hidden md:flex gap-md items-center">
+<a href="live_exercise.html" class="text-emerald-700 font-semibold font-inter text-sm cursor-pointer">Exercises</a>
+<a href="user_dashboard.html" class="text-slate-500 font-inter text-sm cursor-pointer hover:bg-emerald-50 transition-colors p-2 rounded-lg">Dashboard</a>
+</nav>
+<div class="h-8 w-8 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden border border-outline-variant">
+<img alt="User avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCciDVPj0ilP6dfMZ5HQnb2LD-ua7WAZthIhkRMZKFYhKNgMzNCw3yf6RyKSDPyJLEHflvLeA_2tjd1ZxIm4Kzj7BcGAo2TBc2dfwZMINkLNPJzIvsl29CWaXweq6_ju_6IwtN070zJQKb-wfLxePnGb36IJs5bvf4Ca_UMLMlHN6C-NvbsL5esbIsmzjuMHhg_mRDdYwMSdYuM5sgjzQTgQqJMIfkdeMtttAmsQ6uBJ4Wa68h37ai60cFb9GD7TAn22uxibWSGqyeU"/>
+</div>
+</div>
+</header>
+<main class="relative h-[calc(100vh-64px)] w-full flex flex-col lg:flex-row">
+<!-- Central Focus: Large Camera Feed Container -->
+<div class="relative flex-[2] bg-black overflow-hidden group">
+<video id="videoElement" class="absolute inset-0 w-full h-full object-cover opacity-70" autoplay playsinline></video>
+<canvas id="canvasElement" class="absolute inset-0 w-full h-full pointer-events-none" style="z-index: 10;"></canvas>
+<!-- Skeleton Pose Tracker Overlay -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" preserveaspectratio="xMidYMid slice" viewbox="0 0 800 600">
+<!-- Torso -->
+<line class="pose-line" x1="400" x2="400" y1="180" y2="320"></line>
+<!-- Shoulders -->
+<line class="pose-line" x1="320" x2="480" y1="200" y2="200"></line>
+<!-- Arms -->
+<line class="pose-line" x1="320" x2="280" y1="200" y2="300"></line>
+<line class="pose-line" x1="480" x2="520" y1="200" y2="300"></line>
+<!-- Hips -->
+<line class="pose-line" x1="350" x2="450" y1="320" y2="320"></line>
+<!-- Legs -->
+<line class="pose-line" x1="350" x2="340" y1="320" y2="500"></line>
+<line class="pose-line" x1="450" x2="460" y1="320" y2="500"></line>
+<!-- Keypoints -->
+<circle class="pose-node" cx="400" cy="140" r="8"></circle> <!-- Head -->
+<circle class="pose-node" cx="320" cy="200" r="6"></circle> <!-- L Shoulder -->
+<circle class="pose-node" cx="480" cy="200" r="6"></circle> <!-- R Shoulder -->
+<circle class="pose-node" cx="280" cy="300" r="6"></circle> <!-- L Hand -->
+<circle class="pose-node" cx="520" cy="300" r="6"></circle> <!-- R Hand -->
+<circle class="pose-node" cx="350" cy="320" r="6"></circle> <!-- L Hip -->
+<circle class="pose-node" cx="450" cy="320" r="6"></circle> <!-- R Hip -->
+</svg>
+<!-- Top Header Overlay -->
+<div class="absolute top-md left-md right-md flex justify-between items-start pointer-events-none">
+<div class="bg-black/40 backdrop-blur-md px-md py-sm rounded-xl border border-white/10 flex flex-col pointer-events-auto">
+<span class="text-white/70 font-label-sm text-label-sm uppercase tracking-widest">Exercise</span>
+<span class="text-white font-h2 text-h2">Overhead Press</span>
+</div>
+<div class="bg-primary/90 text-on-primary px-md py-sm rounded-xl flex items-center gap-sm pointer-events-auto shadow-lg backdrop-blur-sm">
+<span class="material-symbols-outlined animate-pulse" data-icon="videocam">videocam</span>
+<span class="font-label-md text-label-md">LIVE AI SENSOR</span>
+</div>
+</div>
+<!-- Real-Time Feedback Text -->
+<div class="absolute top-1/4 left-0 right-0 flex justify-center pointer-events-none">
+<div class="bg-secondary/90 backdrop-blur-md px-lg py-sm rounded-full shadow-2xl border border-white/20 pulse-feedback">
+<p class="text-white font-h3 text-h3 flex items-center gap-sm">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+                    Good form! Keep it steady.
+                </p>
+</div>
+</div>
+<!-- Large High-Visibility Rep Counter (Centered Bottom) -->
+<div class="absolute bottom-32 left-0 right-0 flex justify-center pointer-events-none">
+<div class="flex flex-col items-center">
+<div class="relative flex items-center justify-center">
+<svg class="w-48 h-48 -rotate-90">
+<circle class="text-white/10" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-secondary-fixed transition-all duration-500" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-dasharray="552.92" stroke-dashoffset="110.58" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span id="repCount" class="text-white font-display text-display leading-none" style="font-size: 80px;">0</span>
+<span class="text-secondary-fixed font-label-md text-label-md tracking-widest uppercase">Reps</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Controls Overlay -->
+<div class="absolute bottom-md left-0 right-0 flex justify-center gap-md">
+<button id="logBtn" class="bg-error/90 backdrop-blur-md text-on-error h-14 px-lg rounded-xl flex items-center gap-sm shadow-xl hover:scale-105 transition-transform active:scale-95">
+<span class="material-symbols-outlined" data-icon="stop">stop</span>
+<span class="font-label-md text-label-md">FINISH</span>
+</button>
+<button class="bg-white/10 backdrop-blur-md text-white border border-white/20 h-14 w-14 rounded-xl flex items-center justify-center shadow-xl hover:bg-white/20 transition-colors">
+<span class="material-symbols-outlined" data-icon="pause">pause</span>
+</button>
+<button onclick="window.location.href='workout_summary.html'" class="bg-primary/90 backdrop-blur-md text-on-primary h-14 px-lg rounded-xl flex items-center gap-sm shadow-xl hover:scale-105 transition-transform active:scale-95">
+<span class="material-symbols-outlined" data-icon="skip_next">skip_next</span>
+<span class="font-label-md text-label-md">NEXT</span>
+</button>
+</div>
+</div>
+<!-- Instructions & Sidebar Content -->
+<aside class="w-full lg:w-96 bg-white border-l border-gray-100 flex flex-col h-full shadow-2xl relative z-10">
+<div class="p-md border-b border-gray-100 bg-surface-container-low">
+<h3 class="font-h3 text-h3 text-primary mb-xs">Instructions</h3>
+<p class="text-body-sm text-slate-500 font-body-sm">Ensure posture is clinical and movements are fluid.</p>
+</div>
+<div class="flex-1 overflow-y-auto p-md space-y-md">
+<!-- Target Progress Card -->
+<div class="bg-surface p-md rounded-xl border border-outline-variant/30">
+<div class="flex items-center justify-between mb-sm">
+<span class="text-slate-600 font-label-md text-label-md">TARGET REPS</span>
+<span class="text-primary font-h3 text-h3">15</span>
+</div>
+<div class="w-full h-2.5 bg-gray-200 rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[80%] rounded-full shadow-[0_0_8px_rgba(0,107,95,0.3)]"></div>
+</div>
+<p class="mt-xs text-right text-slate-500 text-label-sm font-label-sm">80% complete</p>
+</div>
+<!-- Step-by-Step Guide -->
+<div class="space-y-sm">
+<h4 class="font-label-md text-label-md text-slate-400 uppercase tracking-wider">Step-by-step</h4>
+<div class="flex gap-sm group">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-sm">1</div>
+<div class="w-0.5 h-full bg-emerald-100"></div>
+</div>
+<div class="pb-md">
+<p class="text-body-md font-body-md text-on-background font-semibold">Position feet shoulder-width.</p>
+<p class="text-body-sm font-body-sm text-slate-500 mt-xs">Maintain a slight bend in the knees to absorb impact.</p>
+</div>
+</div>
+<div class="flex gap-sm group">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest text-primary flex items-center justify-center font-bold text-sm border border-primary-fixed">2</div>
+<div class="w-0.5 h-full bg-emerald-100"></div>
+</div>
+<div class="pb-md">
+<p class="text-body-md font-body-md text-on-background">Raise weights to shoulder level.</p>
+<p class="text-body-sm font-body-sm text-slate-500 mt-xs">Elbows should be slightly forward.</p>
+</div>
+</div>
+<div class="flex gap-sm group">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest text-primary flex items-center justify-center font-bold text-sm border border-primary-fixed">3</div>
+</div>
+<div class="">
+<p class="text-body-md font-body-md text-on-background">Extend arms fully upwards.</p>
+<p class="text-body-sm font-body-sm text-slate-500 mt-xs">Exhale as you push, do not lock elbows.</p>
+</div>
+</div>
+</div>
+<!-- Coach Tip Component -->
+<div class="bg-tertiary-fixed/40 p-md rounded-xl border border-tertiary-fixed flex gap-sm">
+<span class="material-symbols-outlined text-tertiary" data-icon="lightbulb">lightbulb</span>
+<div>
+<span class="block font-label-md text-label-md text-tertiary mb-xs">COACH TIP</span>
+<p class="text-body-sm font-body-sm text-on-tertiary-fixed">Keep your core engaged throughout the movement to protect your lower spine.</p>
+</div>
+</div>
+</div>
+<!-- Timer Footer -->
+<div class="p-md bg-surface-container-low border-t border-gray-100">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-xs text-slate-500">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>
+<span class="font-label-sm text-label-sm">WORKOUT TIME</span>
+</div>
+<span class="font-h3 text-h3 tabular-nums text-primary">04:32</span>
+</div>
+</div>
+</aside>
+</main>
+<!-- Mobile Navigation -->
+<div class="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 h-16 flex items-center justify-around z-50">
+<div class="flex flex-col items-center text-slate-400">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-medium">HOME</span>
+</div>
+<div class="flex flex-col items-center text-primary font-bold">
+<span class="material-symbols-outlined" data-icon="fitness_center">fitness_center</span>
+<span class="text-[10px]">TRAINING</span>
+</div>
+<div class="flex flex-col items-center text-slate-400">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="text-[10px]">HISTORY</span>
+</div>
+<div class="flex flex-col items-center text-slate-400">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-[10px]">SETTINGS</span>
+</div>
+</div>
+<script src="app.js"></script>
+<script>
+document.getElementById('logBtn').addEventListener('click', () => {
+    const userId = 1; // Demo user
+    const reps = parseInt(document.getElementById('repCount').innerText);
+    window.logWorkoutData(userId, 'Squat', reps, 95.0, 300);
+});
+</script>
+</body></html>

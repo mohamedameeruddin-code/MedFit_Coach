@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>MedFit - AI Workout Plan Generator</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00543b",
+                        "secondary": "#006b5f",
+                        "on-background": "#161a32",
+                        "surface": "#fbf8ff",
+                        "medfit-teal": "#00543b",
+                        "medfit-dark": "#161a32"
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .injury-chip.active { background-color: #ba1a1a; color: white; border-color: #ba1a1a; }
+        .day-card.active { border-color: #00543b; background-color: #f0fdf4; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="bg-[#F5F7F6] font-inter antialiased overflow-hidden">
+    <div class="flex h-screen">
+        <!-- Left Panel: Patient Intake Sidebar -->
+        <aside class="w-[420px] bg-[#0D1A14] text-white flex flex-col shadow-2xl z-20 border-r border-white/5">
+            <div class="p-8 border-b border-white/10">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 bg-[#00543b] rounded-lg flex items-center justify-center">
+                        <span class="material-symbols-outlined text-white" data-icon="clinical_notes">clinical_notes</span>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold tracking-tight">Patient Intake</h1>
+                        <p class="text-xs text-white/50 uppercase tracking-widest">Clinical Configuration</p>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-[11px] font-bold text-white/40 uppercase tracking-wider mb-2">Patient Details</label>
+                        <input type="text" id="patientName" placeholder="Full Name" class="w-full bg-white/5 border-white/10 rounded-lg py-2.5 px-4 text-sm focus:ring-1 focus:ring-[#00543b] transition-all">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <input type="number" id="patientAge" placeholder="Age" class="bg-white/5 border-white/10 rounded-lg py-2.5 px-4 text-sm focus:ring-1 focus:ring-[#00543b]">
+                        <select id="patientSex" class="bg-white/5 border-white/10 rounded-lg py-2.5 px-4 text-sm focus:ring-1 focus:ring-[#00543b]">
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-8 space-y-8">
+                <!-- Injury Selectors -->
+                <div>
+                    <label class="block text-[11px] font-bold text-white/40 uppercase tracking-wider mb-4">Contraindications (Click to Toggle)</label>
+                    <div class="flex flex-wrap gap-2" id="injuryContainer">
+                        <button class="injury-chip px-3 py-1.5 rounded-full border border-white/10 text-xs font-medium hover:border-red-500 transition-all" data-injury="back">Back Sensitivity</button>
+                        <button class="injury-chip px-3 py-1.5 rounded-full border border-white/10 text-xs font-medium hover:border-red-500 transition-all" data-injury="knee">Knee Strain</button>
+                        <button class="injury-chip px-3 py-1.5 rounded-full border border-white/10 text-xs font-medium hover:border-red-500 transition-all" data-injury="shoulder">Shoulder Impingement</button>
+                        <button class="injury-chip px-3 py-1.5 rounded-full border border-white/10 text-xs font-medium hover:border-red-500 transition-all" data-injury="hypertension">Hypertension</button>
+                        <button class="injury-chip px-3 py-1.5 rounded-full border border-white/10 text-xs font-medium hover:border-red-500 transition-all" data-injury="wrist">Wrist Injury</button>
+                    </div>
+                </div>
+
+                <!-- Goals & Duration -->
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-[11px] font-bold text-white/40 uppercase tracking-wider mb-2">Primary Goal</label>
+                        <select id="primaryGoal" class="w-full bg-white/5 border-white/10 rounded-lg py-2.5 px-4 text-sm">
+                            <option value="rehab">Physical Rehabilitation</option>
+                            <option value="strength">Hypertrophy & Strength</option>
+                            <option value="cardio">Cardiovascular Health</option>
+                            <option value="posture">Postural Correction</option>
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[11px] font-bold text-white/40 uppercase tracking-wider mb-2">Duration</label>
+                            <select id="duration" class="w-full bg-white/5 border-white/10 rounded-lg py-2.5 px-4 text-sm">
+                                <option value="30">30 Min</option>
+                                <option value="45">45 Min</option>
+                                <option value="60">60 Min</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-white/40 uppercase tracking-wider mb-2">Level</label>
+                            <select id="fitnessLevel" class="w-full bg-white/5 border-white/10 rounded-lg py-2.5 px-4 text-sm">
+                                <option value="beginner">Beginner</option>
+                                <option value="intermediate">Intermediate</option>
+                                <option value="advanced">Advanced</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Training Days -->
+                <div>
+                    <label class="block text-[11px] font-bold text-white/40 uppercase tracking-wider mb-4">Target Training Days</label>
+                    <div class="grid grid-cols-7 gap-1" id="dayToggles">
+                        <button class="day-toggle w-full aspect-square rounded bg-white/5 border border-white/10 text-[10px] font-bold hover:bg-[#1D9E75] transition-all" data-day="Mon">M</button>
+                        <button class="day-toggle w-full aspect-square rounded bg-white/5 border border-white/10 text-[10px] font-bold hover:bg-[#1D9E75] transition-all" data-day="Tue">T</button>
+                        <button class="day-toggle w-full aspect-square rounded bg-white/5 border border-white/10 text-[10px] font-bold hover:bg-[#1D9E75] transition-all" data-day="Wed">W</button>
+                        <button class="day-toggle w-full aspect-square rounded bg-white/5 border border-white/10 text-[10px] font-bold hover:bg-[#1D9E75] transition-all" data-day="Thu">T</button>
+                        <button class="day-toggle w-full aspect-square rounded bg-white/5 border border-white/10 text-[10px] font-bold hover:bg-[#1D9E75] transition-all" data-day="Fri">F</button>
+                        <button class="day-toggle w-full aspect-square rounded bg-white/5 border border-white/10 text-[10px] font-bold hover:bg-[#1D9E75] transition-all" data-day="Sat">S</button>
+                        <button class="day-toggle w-full aspect-square rounded bg-white/5 border border-white/10 text-[10px] font-bold hover:bg-[#1D9E75] transition-all" data-day="Sun">S</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-8 bg-black/20 border-t border-white/10">
+                <button id="generateBtn" class="w-full bg-[#00543b] hover:bg-[#00543b]/90 text-white font-bold py-4 rounded-xl shadow-lg shadow-[#00543b]/20 flex items-center justify-center gap-2 transition-all transform active:scale-95">
+                    <span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+                    GENERATE AI PLAN
+                </button>
+            </div>
+        </aside>
+
+        <!-- Right Panel: Generated Plan -->
+        <main class="flex-1 flex flex-col h-screen overflow-hidden">
+            <!-- Summary Header Strip -->
+            <header class="bg-white border-b border-gray-100 p-8 flex items-center justify-between">
+                <div>
+                    <h2 class="text-2xl font-black text-slate-800" id="planTitle">Generated Workout Plan</h2>
+                    <p class="text-sm text-slate-500 mt-1">AI-Optimized clinical schedule based on patient profile.</p>
+                </div>
+                <div class="flex gap-3">
+                    <button id="viewJsonBtn" class="px-5 py-2.5 rounded-lg border border-slate-200 text-slate-600 font-semibold text-sm hover:bg-slate-50 transition-all flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm" data-icon="code">code</span>
+                        View JSON
+                    </button>
+                    <button id="assignPlanBtn" class="px-6 py-2.5 rounded-lg bg-slate-800 text-white font-bold text-sm hover:bg-slate-900 transition-all shadow-lg active:scale-95 disabled:opacity-50" disabled>
+                        Assign to Patient
+                    </button>
+                </div>
+            </header>
+
+            <!-- 4-Stat Summary Bar -->
+            <div class="grid grid-cols-4 gap-4 p-8 pt-0 mt-8">
+                <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+                    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Training Days</div>
+                    <div class="text-2xl font-black text-slate-800" id="stat-days">0</div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+                    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Total Exercises</div>
+                    <div class="text-2xl font-black text-slate-800" id="stat-ex">0</div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+                    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Avg Duration</div>
+                    <div class="text-2xl font-black text-slate-800" id="stat-duration">0m</div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+                    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">AI Safety Score</div>
+                    <div class="text-2xl font-black text-emerald-600">100%</div>
+                </div>
+            </div>
+
+            <!-- Scrollable Plan Container -->
+            <div class="flex-1 overflow-y-auto p-8 pt-0 space-y-4" id="planContainer">
+                <div class="h-full flex flex-col items-center justify-center text-slate-300">
+                    <span class="material-symbols-outlined text-8xl mb-4" data-icon="model_training">model_training</span>
+                    <p class="font-bold text-lg">Waiting for configuration...</p>
+                    <p class="text-sm">Complete the intake form to generate a plan.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- JSON Modal -->
+    <div id="jsonModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] hidden items-center justify-center p-8">
+        <div class="bg-[#0D1A14] w-full max-w-4xl h-[80vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-white/10">
+            <div class="p-6 border-b border-white/10 flex items-center justify-between">
+                <h3 class="text-white font-bold">Raw Claude AI Response</h3>
+                <div class="flex gap-2">
+                    <button id="copyJsonBtn" class="p-2 hover:bg-white/10 rounded-lg text-white/70 transition-all">
+                        <span class="material-symbols-outlined" data-icon="content_copy">content_copy</span>
+                    </button>
+                    <button id="closeModalBtn" class="p-2 hover:bg-white/10 rounded-lg text-white/70 transition-all">
+                        <span class="material-symbols-outlined" data-icon="close">close</span>
+                    </button>
+                </div>
+            </div>
+            <pre class="flex-1 p-8 text-emerald-400 font-mono text-sm overflow-auto" id="jsonDisplay"></pre>
+        </div>
+    </div>
+
+    <script>
+        // Mock Exercise Library for the System Prompt
+        const EXERCISE_LIBRARY = [
+            { id: 'squat', name: 'Bodyweight Squat', type: 'strength', contraindications: ['knee'] },
+            { id: 'overhead_press', name: 'Dumbbell Overhead Press', type: 'strength', contraindications: ['shoulder', 'back'] },
+            { id: 'plank', name: 'Plank', type: 'core', contraindications: ['wrist', 'back'] },
+            { id: 'walking_lunges', name: 'Walking Lunges', type: 'strength', contraindications: ['knee'] },
+            { id: 'bird_dog', name: 'Bird Dog', type: 'rehab', contraindications: [] }
+        ];
+
+        let generatedPlan = null;
+
+        // UI Interactions
+        document.querySelectorAll('.injury-chip').forEach(btn => {
+            btn.addEventListener('click', () => btn.classList.toggle('active'));
+        });
+
+        document.querySelectorAll('.day-toggle').forEach(btn => {
+            btn.addEventListener('click', () => btn.classList.toggle('bg-[#1D9E75]'));
+        });
+
+        // Modal Controls
+        document.getElementById('viewJsonBtn').addEventListener('click', () => {
+            if (!generatedPlan) return;
+            document.getElementById('jsonDisplay').textContent = JSON.stringify(generatedPlan, null, 2);
+            document.getElementById('jsonModal').classList.replace('hidden', 'flex');
+        });
+
+        document.getElementById('closeModalBtn').addEventListener('click', () => {
+            document.getElementById('jsonModal').classList.replace('flex', 'hidden');
+        });
+
+        // Mock AI Generation
+        document.getElementById('generateBtn').addEventListener('click', async () => {
+            const btn = document.getElementById('generateBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="animate-spin material-symbols-outlined" data-icon="progress_activity">progress_activity</span> ANALYZING...';
+
+            const patientData = {
+                name: document.getElementById('patientName').value,
+                injuries: Array.from(document.querySelectorAll('.injury-chip.active')).map(el => el.dataset.injury),
+                goal: document.getElementById('primaryGoal').value,
+                level: document.getElementById('fitnessLevel').value,
+                duration: document.getElementById('duration').value
+            };
+
+            // In a real app, this is where we call Claude/OpenAI
+            setTimeout(() => {
+                const mockResponse = generateMockPlan(patientData);
+                renderPlan(mockResponse);
+                btn.disabled = false;
+                btn.innerHTML = '<span class="material-symbols-outlined" data-icon="bolt">bolt</span> GENERATE AI PLAN';
+                document.getElementById('assignPlanBtn').disabled = false;
+            }, 1500);
+        });
+
+        function generateMockPlan(data) {
+            generatedPlan = {
+                planId: Date.now(),
+                patient: data.name,
+                summary: "AI balanced program focusing on " + data.goal,
+                schedule: [
+                    { day: "Monday", active: true, exercises: [
+                        { name: "Bird Dog", sets: 3, reps: 10, safety_note: "Safe for " + (data.injuries.length ? data.injuries.join(', ') : 'no injuries') },
+                        { name: "Plank", sets: 3, reps: "30s", safety_note: data.injuries.includes('back') ? "CAUTION: Monitor lumbar" : "Maintain neutral spine" }
+                    ]},
+                    { day: "Tuesday", active: false, recovery_note: "Active recovery: 20 min walk" },
+                    { day: "Wednesday", active: true, exercises: [
+                        { name: "Squat", sets: 4, reps: 12, safety_note: data.injuries.includes('knee') ? "ADJUSTED: Shallow depth" : "Full ROM" }
+                    ]}
+                ]
+            };
+            return generatedPlan;
+        }
+
+        function renderPlan(plan) {
+            const container = document.getElementById('planContainer');
+            container.innerHTML = '';
+            
+            let totalEx = 0;
+            let activeDays = 0;
+
+            plan.schedule.forEach((day, idx) => {
+                if (day.active) activeDays++;
+                const card = document.createElement('div');
+                card.className = `bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden transition-all hover:shadow-md ${day.active ? 'border-l-4 border-l-[#00543b]' : 'opacity-60'}`;
+                
+                let content = `
+                    <div class="p-6 flex items-center justify-between cursor-pointer">
+                        <div class="flex items-center gap-4">
+                            <span class="text-lg font-black text-slate-800">${day.day}</span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${day.active ? 'bg-emerald-50 text-emerald-600' : 'bg-slate-50 text-slate-400'}">
+                                ${day.active ? 'Training' : 'Rest'}
+                            </span>
+                        </div>
+                        <span class="material-symbols-outlined text-slate-300">expand_more</span>
+                    </div>
+                `;
+
+                if (day.active) {
+                    content += `
+                        <div class="px-6 pb-6 border-t border-gray-50 pt-4">
+                            <table class="w-full text-left">
+                                <thead>
+                                    <tr class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                                        <th class="pb-3">Exercise</th>
+                                        <th class="pb-3">Sets</th>
+                                        <th class="pb-3">Reps</th>
+                                        <th class="pb-3">Safety Note</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-50">
+                                    ${day.exercises.map(ex => {
+                                        totalEx++;
+                                        return `
+                                            <tr>
+                                                <td class="py-3 font-bold text-slate-700">${ex.name}</td>
+                                                <td class="py-3 text-slate-500">${ex.sets}</td>
+                                                <td class="py-3 text-slate-500">${ex.reps}</td>
+                                                <td class="py-3 text-xs italic text-emerald-600/70">${ex.safety_note}</td>
+                                            </tr>
+                                        `;
+                                    }).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                } else {
+                    content += `<div class="px-6 pb-6 pt-2 text-sm text-slate-400 italic">${day.recovery_note}</div>`;
+                }
+
+                card.innerHTML = content;
+                container.appendChild(card);
+            });
+
+            document.getElementById('stat-days').textContent = activeDays;
+            document.getElementById('stat-ex').textContent = totalEx;
+            document.getElementById('stat-duration').textContent = '45m';
+        }
+    </script>
+</body>
+</html>

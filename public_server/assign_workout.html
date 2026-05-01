@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-on-surface": "#f1efff",
+                    "surface-container-highest": "#dfe0ff",
+                    "on-surface-variant": "#3f4943",
+                    "surface-container-high": "#e6e6ff",
+                    "tertiary-fixed": "#ffdcc4",
+                    "on-tertiary-fixed": "#2f1500",
+                    "primary-fixed-dim": "#83d7b1",
+                    "inverse-surface": "#2b2f48",
+                    "primary-container": "#0b6e4f",
+                    "tertiary-container": "#954e00",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#4fdbc8",
+                    "surface": "#fbf8ff",
+                    "surface-dim": "#d6d8f9",
+                    "on-tertiary-container": "#ffd4b5",
+                    "primary": "#00543b",
+                    "on-primary": "#ffffff",
+                    "on-background": "#161a32",
+                    "on-primary-container": "#98edc6",
+                    "inverse-primary": "#83d7b1",
+                    "surface-container-low": "#f4f2ff",
+                    "tertiary-fixed-dim": "#ffb77f",
+                    "surface-container": "#edecff",
+                    "secondary-container": "#6df5e1",
+                    "surface-tint": "#056c4d",
+                    "on-secondary-fixed": "#00201c",
+                    "on-tertiary-fixed-variant": "#6f3800",
+                    "outline": "#6f7a73",
+                    "secondary": "#006b5f",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#71f8e4",
+                    "surface-variant": "#dfe0ff",
+                    "surface-bright": "#fbf8ff",
+                    "on-surface": "#161a32",
+                    "primary-fixed": "#9ff4cc",
+                    "on-error-container": "#93000a",
+                    "outline-variant": "#bec9c1",
+                    "background": "#fbf8ff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-container": "#006f64",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed-variant": "#005139",
+                    "on-secondary-fixed-variant": "#005048",
+                    "on-primary-fixed": "#002115",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#723a00",
+                    "on-error": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin": "32px",
+                    "xl": "64px",
+                    "sm": "12px",
+                    "md": "24px",
+                    "gutter": "24px",
+                    "base": "8px",
+                    "lg": "40px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "h3": ["Inter"],
+                    "h2": ["Inter"],
+                    "h1": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "display": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "h3": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "h2": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "h1": ["32px", {"lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "display": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #F5F7F6;
+            color: #161a32;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-background">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 flex h-16 w-full items-center justify-between px-6 bg-white/80 backdrop-blur-md shadow-sm border-b border-gray-200">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img alt="User profile picture" class="h-full w-full object-cover" data-alt="Professional headshot of a smiling medical administrator in a bright modern office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDB3IbKv0y3Miun0HlXbqcpL4pB0DfYCZxicbnXXqo_c7Jd8l2hcZ0C_sUtInOYV1C8XbjBJb5EZ2VhoqARkKIDAaPKWdNd4GoySrAONjBfzPR7E8oSxVwpZ8ydls-ZUAgOteuTtnYD92-3hBIObOCyULg2hvrqm58zUO2YGcgMHgt7TV70nrEkhCpxZEsUOTK0vj7GL9SPgxncpNh2qlilRd1rrVPtrMKCrbTZAUaLjuoY2BF0tlCkNRZbh8LVLTCjSgg6iBFxgtP_"/>
+</div>
+<span class="text-xl font-bold text-emerald-900 tracking-tight">MedFit</span>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden md:flex items-center gap-8">
+<a class="font-inter text-sm font-medium text-slate-500 hover:bg-emerald-50 transition-colors px-3 py-2 rounded-lg" href="#">Dashboard</a>
+<a class="font-inter text-sm font-medium text-emerald-700 font-semibold px-3 py-2 rounded-lg" href="#">Admin</a>
+<a class="font-inter text-sm font-medium text-slate-500 hover:bg-emerald-50 transition-colors px-3 py-2 rounded-lg" href="#">Settings</a>
+</nav>
+<button class="material-symbols-outlined text-emerald-800 cursor-pointer active:opacity-80 p-2 rounded-full hover:bg-emerald-50 transition-colors">notifications</button>
+</div>
+</header>
+<div class="flex min-h-[calc(100vh-64px)]">
+<!-- NavigationDrawer -->
+<aside class="fixed left-0 top-16 hidden lg:flex flex-col h-full w-64 z-50 pt-4 bg-white border-r border-gray-100 font-inter text-sm antialiased">
+<div class="px-6 py-4 mb-6">
+<h3 class="text-lg font-black text-emerald-900">Alex Rivera</h3>
+<p class="text-slate-500 text-xs">MedFit Pro User</p>
+<span class="mt-2 inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-emerald-100 text-emerald-800 uppercase tracking-wider">Active</span>
+</div>
+<nav class="flex-1 space-y-1 px-3">
+<a class="flex items-center px-3 py-3 text-slate-600 hover:text-emerald-600 hover:bg-gray-50 transition-all duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+                    Dashboard
+                </a>
+<a class="flex items-center px-3 py-3 text-slate-600 hover:text-emerald-600 hover:bg-gray-50 transition-all duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined mr-3">fitness_center</span>
+                    Exercises
+                </a>
+<a class="flex items-center px-3 py-3 text-slate-600 hover:text-emerald-600 hover:bg-gray-50 transition-all duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined mr-3">history</span>
+                    Workouts
+                </a>
+<a class="flex items-center px-3 py-3 bg-emerald-50 text-emerald-700 font-bold border-r-4 border-emerald-600 rounded-lg group" href="#">
+<span class="material-symbols-outlined mr-3">admin_panel_settings</span>
+                    Admin
+                </a>
+<a class="flex items-center px-3 py-3 text-slate-600 hover:text-emerald-600 hover:bg-gray-50 transition-all duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined mr-3">settings</span>
+                    Settings
+                </a>
+</nav>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 lg:ml-64 p-margin xl:p-xl">
+<div class="max-w-5xl mx-auto">
+<!-- Header Section -->
+<div class="mb-lg">
+<div class="flex items-center gap-2 text-emerald-700 mb-2">
+<span class="material-symbols-outlined text-sm">arrow_back</span>
+<span class="font-label-md text-label-md">BACK TO PANEL</span>
+</div>
+<h1 class="font-h1 text-h1 text-on-background mb-2">Assign Workout</h1>
+<p class="font-body-lg text-body-lg text-outline">Configure and schedule a personalized clinical fitness program for patient <span class="font-semibold text-on-background">Michael Chen (ID: #MF-9921)</span>.</p>
+</div>
+<!-- Bento Grid Layout for Form -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Exercise Details -->
+<div class="lg:col-span-8 space-y-gutter">
+<div class="bg-white rounded-xl p-md shadow-[0px_4px_20px_rgba(31,41,55,0.05)] border border-gray-100">
+<h2 class="font-h2 text-h2 mb-md flex items-center gap-2">
+<span class="material-symbols-outlined text-emerald-700">fitness_center</span>
+                                Exercise Configuration
+                            </h2>
+<div class="space-y-6">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">SELECT EXERCISE</label>
+<div class="relative">
+<select class="w-full h-12 pl-4 pr-10 rounded-lg border border-gray-200 bg-surface focus:ring-2 focus:ring-secondary-container focus:border-secondary outline-none appearance-none font-body-md">
+<option>Wall-Assisted Squats (Mobility)</option>
+<option>Resistance Band Rows (Strength)</option>
+<option>Seated Leg Extensions (Rehab)</option>
+<option>Standard Plank (Core)</option>
+<option>Brisk Walking (Cardio)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 text-outline pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-gutter">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">SETS</label>
+<div class="flex items-center border border-gray-200 rounded-lg bg-surface focus-within:ring-2 focus-within:ring-secondary-container">
+<button class="p-3 text-emerald-800 hover:bg-emerald-50 rounded-l-lg"><span class="material-symbols-outlined">remove</span></button>
+<input class="w-full text-center border-none bg-transparent focus:ring-0 font-bold text-h3" type="number" value="3"/>
+<button class="p-3 text-emerald-800 hover:bg-emerald-50 rounded-r-lg"><span class="material-symbols-outlined">add</span></button>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">REPS / DURATION</label>
+<div class="flex items-center border border-gray-200 rounded-lg bg-surface focus-within:ring-2 focus-within:ring-secondary-container">
+<button class="p-3 text-emerald-800 hover:bg-emerald-50 rounded-l-lg"><span class="material-symbols-outlined">remove</span></button>
+<input class="w-full text-center border-none bg-transparent focus:ring-0 font-bold text-h3" type="number" value="12"/>
+<button class="p-3 text-emerald-800 hover:bg-emerald-50 rounded-r-lg"><span class="material-symbols-outlined">add</span></button>
+</div>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">ADMINISTRATOR NOTES</label>
+<textarea class="w-full p-4 rounded-lg border border-gray-200 bg-surface focus:ring-2 focus:ring-secondary-container focus:border-secondary outline-none font-body-md" placeholder="e.g., Focus on controlled breathing and spinal alignment..." rows="4"></textarea>
+</div>
+</div>
+</div>
+<!-- Secondary Info Card -->
+<div class="bg-primary-container text-on-primary-container rounded-xl p-md shadow-lg flex items-center gap-6 overflow-hidden relative">
+<div class="z-10 flex-1">
+<h3 class="font-h3 text-h3 mb-2">Clinical Precaution</h3>
+<p class="font-body-sm text-body-sm opacity-90">Patient Michael Chen has a history of mild lumbar sensitivity. Ensure all prescribed exercises avoid excessive axial loading during this 2-week cycle.</p>
+</div>
+<span class="material-symbols-outlined text-6xl opacity-20 absolute -right-4 -bottom-4" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+</div>
+<!-- Right Column: Schedule & Metadata -->
+<div class="lg:col-span-4 space-y-gutter">
+<div class="bg-white rounded-xl p-md shadow-[0px_4px_20px_rgba(31,41,55,0.05)] border border-gray-100">
+<h2 class="font-h2 text-h2 mb-md flex items-center gap-2">
+<span class="material-symbols-outlined text-emerald-700">calendar_today</span>
+                                Schedule
+                            </h2>
+<div class="space-y-6">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">START DATE</label>
+<div class="relative">
+<input class="w-full h-12 pl-4 pr-4 rounded-lg border border-gray-200 bg-surface focus:ring-2 focus:ring-secondary-container focus:border-secondary outline-none font-body-md" type="date" value="2023-11-24"/>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">TIME SLOT</label>
+<div class="grid grid-cols-2 gap-2">
+<button class="py-2 px-3 border border-emerald-600 bg-emerald-50 text-emerald-800 rounded-lg text-sm font-semibold">Morning</button>
+<button class="py-2 px-3 border border-gray-200 hover:bg-gray-50 rounded-lg text-sm">Afternoon</button>
+<button class="py-2 px-3 border border-gray-200 hover:bg-gray-50 rounded-lg text-sm">Evening</button>
+<button class="py-2 px-3 border border-gray-200 hover:bg-gray-50 rounded-lg text-sm">Flexible</button>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">FREQUENCY</label>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-xs font-bold">MON</span>
+<span class="px-3 py-1 bg-surface-container text-outline rounded-full text-xs font-bold">TUE</span>
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-xs font-bold">WED</span>
+<span class="px-3 py-1 bg-surface-container text-outline rounded-full text-xs font-bold">THU</span>
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-xs font-bold">FRI</span>
+<span class="px-3 py-1 bg-surface-container text-outline rounded-full text-xs font-bold">SAT</span>
+<span class="px-3 py-1 bg-surface-container text-outline rounded-full text-xs font-bold">SUN</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="space-y-3">
+<button id="assignBtn" class="w-full h-14 bg-primary text-on-primary rounded-lg font-bold text-body-lg flex items-center justify-center gap-2 shadow-lg hover:brightness-110 active:scale-95 transition-all">
+<span class="material-symbols-outlined">assignment_turned_in</span>
+                                Assign Workout
+                            </button>
+<button class="w-full h-14 bg-white border-2 border-emerald-800 text-emerald-800 rounded-lg font-bold text-body-lg flex items-center justify-center gap-2 hover:bg-emerald-50 transition-all">
+<span class="material-symbols-outlined">save</span>
+                                Save as Template
+                            </button>
+<button class="w-full py-3 text-error font-medium hover:bg-error-container/20 rounded-lg transition-all">
+                                Discard Draft
+                            </button>
+</div>
+<!-- Exercise Preview Card -->
+<div class="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100">
+<img class="w-full h-40 object-cover" data-alt="Modern high-end gym interior with clean wooden floors, natural light from large windows, and premium fitness equipment in soft focus" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHCqW6kQUKRKGm3ZMmofMGMtKawKuZ1Y4PtJEc4wBCwULIkp-kEx8k-5UA1gPitGEdBeKHPTiCLA5MakwpuKjxflp0_2gTM1mlC8MtWLjqPul7qmFV6p0g8jiYJ4lznG8BPuYRBxHjQORAlK27INXVhqD6vOQhcmnf-wIzPpX7aOvYVcCCZZqoY1-6oMpFPTIk_hRJBzNami0NGK7NIPhBckALSqPga84Py97JcFMcCfAZy_1lQUV5zCJglBQoaJmYbw6TbQEkIKoS"/>
+<div class="p-4">
+<h4 class="font-bold text-on-surface">Exercise Preview</h4>
+<p class="text-xs text-outline">Clinical Grade Demonstration</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Mobile Bottom Navigation (Visible only on small screens) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-white border-t border-gray-200 flex justify-around items-center h-16 z-50">
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-bold">DASHBOARD</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-emerald-700">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">admin_panel_settings</span>
+<span class="text-[10px] font-bold">ADMIN</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">history</span>
+<span class="text-[10px] font-bold">HISTORY</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-bold">SETTINGS</span>
+</button>
+</nav>
+<script>
+document.getElementById('assignBtn').addEventListener('click', async () => {
+    try {
+        const response = await fetch('/api/workout/assign', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                userId: 1, // Demo user id
+                exercises: [
+                    { name: "Squats", reps: 15, sets: 3 },
+                    { name: "Pushups", reps: 20, sets: 3 }
+                ]
+            })
+        });
+        if(response.ok) {
+            alert('Workout Assigned Successfully!');
+            window.location.href = 'admin_dashboard.html';
+        }
+    } catch(e) {
+        console.error(e);
+    }
+});
+</script>
+</body></html>

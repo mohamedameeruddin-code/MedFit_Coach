@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "inverse-on-surface": "#f1efff",
+                  "surface-container-highest": "#dfe0ff",
+                  "on-surface-variant": "#3f4943",
+                  "surface-container-high": "#e6e6ff",
+                  "tertiary-fixed": "#ffdcc4",
+                  "on-tertiary-fixed": "#2f1500",
+                  "primary-fixed-dim": "#83d7b1",
+                  "inverse-surface": "#2b2f48",
+                  "primary-container": "#0b6e4f",
+                  "tertiary-container": "#954e00",
+                  "error-container": "#ffdad6",
+                  "secondary-fixed-dim": "#4fdbc8",
+                  "surface": "#fbf8ff",
+                  "surface-dim": "#d6d8f9",
+                  "on-tertiary-container": "#ffd4b5",
+                  "primary": "#00543b",
+                  "on-primary": "#ffffff",
+                  "on-background": "#161a32",
+                  "on-primary-container": "#98edc6",
+                  "inverse-primary": "#83d7b1",
+                  "surface-container-low": "#f4f2ff",
+                  "tertiary-fixed-dim": "#ffb77f",
+                  "surface-container": "#edecff",
+                  "secondary-container": "#6df5e1",
+                  "surface-tint": "#056c4d",
+                  "on-secondary-fixed": "#00201c",
+                  "on-tertiary-fixed-variant": "#6f3800",
+                  "outline": "#6f7a73",
+                  "secondary": "#006b5f",
+                  "on-tertiary": "#ffffff",
+                  "secondary-fixed": "#71f8e4",
+                  "surface-variant": "#dfe0ff",
+                  "surface-bright": "#fbf8ff",
+                  "on-surface": "#161a32",
+                  "primary-fixed": "#9ff4cc",
+                  "on-error-container": "#93000a",
+                  "outline-variant": "#bec9c1",
+                  "background": "#fbf8ff",
+                  "surface-container-lowest": "#ffffff",
+                  "on-secondary-container": "#006f64",
+                  "error": "#ba1a1a",
+                  "on-primary-fixed-variant": "#005139",
+                  "on-secondary-fixed-variant": "#005048",
+                  "on-primary-fixed": "#002115",
+                  "on-secondary": "#ffffff",
+                  "tertiary": "#723a00",
+                  "on-error": "#ffffff"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "margin": "32px",
+                  "xl": "64px",
+                  "sm": "12px",
+                  "md": "24px",
+                  "gutter": "24px",
+                  "base": "8px",
+                  "lg": "40px",
+                  "xs": "4px"
+          },
+          "fontFamily": {
+                  "label-sm": ["Inter"],
+                  "body-lg": ["Inter"],
+                  "h3": ["Inter"],
+                  "h2": ["Inter"],
+                  "h1": ["Inter"],
+                  "body-sm": ["Inter"],
+                  "display": ["Inter"],
+                  "body-md": ["Inter"],
+                  "label-md": ["Inter"]
+          },
+          "fontSize": {
+                  "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "500"}],
+                  "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                  "h3": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                  "h2": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                  "h1": ["32px", {"lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                  "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                  "display": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                  "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                  "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    body {
+      background-color: #fbf8ff;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-background antialiased">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 flex h-16 w-full items-center justify-between px-6 bg-white/80 backdrop-blur-md shadow-sm border-b border-gray-200">
+<div class="flex items-center gap-4">
+<div class="h-8 w-8 rounded-full bg-primary-container overflow-hidden">
+<img class="h-full w-full object-cover" data-alt="professional headshot of a smiling man with short hair in a bright office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdyWnOJL4YMDHC3sPwI0ttDjZB8O77DP7tAqtX7eEz5dTGK7EVSnS5B5ESmo7z6hCikvTKStEhjNJjAOKl_0TOvKY4Da2k6JPxPgqqrQxDYYzU2_PJ6ln-qTW0vA5fglm7F6wfCpWb9fSW1yBYY8JCjRhvtlZaA1hfMf1641kOuxF0Z833T7xWlP977YMStniQvuaLRq6yyaMXIiWEDAY9-efoITE0Sw7tUtM3apIIeaiOOcIeC_OOzdrJhtRr4VVqy-2HlQVpSXgN"/>
+</div>
+<span class="text-xl font-bold text-emerald-900 tracking-tight">MedFit</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-emerald-800 cursor-pointer p-2 hover:bg-emerald-50 rounded-full transition-colors" data-icon="notifications">notifications</span>
+</div>
+</header>
+<div class="flex min-h-screen">
+<!-- NavigationDrawer (Desktop) -->
+<aside class="fixed left-0 top-0 hidden lg:flex flex-col h-full z-50 pt-4 w-64 border-r border-gray-100 bg-white">
+<div class="px-6 mb-8 mt-20">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-lg bg-emerald-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-emerald-800" data-icon="person">person</span>
+</div>
+<div>
+<p class="font-inter text-sm font-bold text-emerald-900">Alex Rivera</p>
+<p class="font-inter text-xs text-slate-500">MedFit Pro User</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:text-emerald-600 hover:bg-gray-50 transition-all rounded-lg" href="user_dashboard.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-inter text-sm antialiased">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:text-emerald-600 hover:bg-gray-50 transition-all rounded-lg" href="live_exercise.html">
+<span class="material-symbols-outlined" data-icon="fitness_center">fitness_center</span>
+<span class="font-inter text-sm antialiased">Exercises</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-emerald-50 text-emerald-700 font-bold border-r-4 border-emerald-600 transition-all" href="workout_summary.html">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-inter text-sm antialiased">Workouts</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:text-emerald-600 hover:bg-gray-50 transition-all rounded-lg" href="admin_dashboard.html">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span class="font-inter text-sm antialiased">Admin</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:text-emerald-600 hover:bg-gray-50 transition-all rounded-lg" href="workout_plan_generator.html">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-inter text-sm antialiased">Workout Planner</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:text-emerald-600 hover:bg-gray-50 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-inter text-sm antialiased">Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 lg:ml-64 p-6 md:p-10 max-w-7xl mx-auto w-full">
+<!-- Summary Hero Section -->
+<section class="mb-10 text-center md:text-left">
+<div class="inline-flex items-center justify-center p-3 mb-4 rounded-full bg-secondary-container text-on-secondary-container">
+<span class="material-symbols-outlined text-3xl" data-icon="celebration" style="font-variation-settings: 'FILL' 1;">celebration</span>
+</div>
+<h1 class="font-h1 text-h1 text-on-background mb-2">Workout Complete!</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Excellent work, Alex. You've hit your targets for today's Strength &amp; Conditioning session.</p>
+</section>
+<!-- Bento Grid Performance Overview -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-10">
+<!-- Score Card -->
+<div class="md:col-span-2 bg-white rounded-xl p-md shadow-[0px_4px_20px_rgba(31,41,55,0.05)] border border-gray-100 flex flex-col justify-between overflow-hidden relative">
+<div class="relative z-10">
+<h3 class="font-label-md text-label-md text-outline uppercase tracking-widest mb-base">Performance Score</h3>
+<div class="flex items-baseline gap-2">
+<span class="font-display text-display text-primary">94</span>
+<span class="font-h3 text-h3 text-secondary">/ 100</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="trending_up">trending_up</span>
+              8% higher than your last session
+            </p>
+</div>
+<!-- Decorative Score Graphic -->
+<div class="absolute -right-4 -bottom-4 opacity-10">
+<span class="material-symbols-outlined text-[120px]" data-icon="electric_bolt">electric_bolt</span>
+</div>
+</div>
+<!-- Total Reps Card -->
+<div class="bg-white rounded-xl p-md shadow-[0px_4px_20px_rgba(31,41,55,0.05)] border border-gray-100">
+<h3 class="font-label-md text-label-md text-outline uppercase tracking-widest mb-base">Total Reps</h3>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-3xl" data-icon="rebase_edit">rebase_edit</span>
+<span class="font-h2 text-h2 text-on-background">320</span>
+</div>
+<div class="mt-4 h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-4/5 rounded-full"></div>
+</div>
+</div>
+<!-- Heart Rate Card -->
+<div class="bg-white rounded-xl p-md shadow-[0px_4px_20px_rgba(31,41,55,0.05)] border border-gray-100">
+<h3 class="font-label-md text-label-md text-outline uppercase tracking-widest mb-base">Avg. BPM</h3>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error text-3xl" data-icon="favorite" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="font-h2 text-h2 text-on-background">142</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-4">Peak: 168 BPM</p>
+</div>
+</div>
+<!-- Exercises Completed Section -->
+<div class="mb-12">
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-h2 text-h2 text-on-background">Completed Exercises</h2>
+<span class="font-label-md text-label-md text-secondary bg-secondary-container/30 px-3 py-1 rounded-full">5 Total</span>
+</div>
+<!-- Exercise List -->
+<div class="space-y-4">
+<!-- Exercise Item 1 -->
+<div class="group bg-white rounded-xl p-4 md:p-6 shadow-[0px_4px_20px_rgba(31,41,55,0.05)] border border-gray-100 hover:border-primary/30 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<div class="h-16 w-16 rounded-lg bg-surface-container flex items-center justify-center flex-shrink-0 overflow-hidden">
+<img class="h-full w-full object-cover" data-alt="focused athlete performing heavy dumbbell rows in a clean modern gym environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXFLuQsW9TfoBBfDzx08oNGsVH7CdLq0Ya2Bk_9gWfx-bmJ1Mjcdq6fqzo2Es2u9VrEvhF8ZVXseeuFmmvjVAbU28DrKi1izdqMYcR2H_8aaL5a9QYPd8NOY9_n7KhhxkFhlabuGOsstKJwSnTp5tdcalVfG2ZbMLm2pR_1jiqpvyo3wW5L-myKZ1IF0w8yJiVN2ncX1gUULskC8ZQjqVs1W900J1tvLVaDxRoLDbgIzhCq0gZC_6XcptlVA8Epy9hOw5Ddz2qZFOU"/>
+</div>
+<div>
+<h4 class="font-h3 text-h3 text-on-background">Dumbbell Rows</h4>
+<div class="flex gap-2 mt-1">
+<span class="px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed text-xs font-semibold uppercase tracking-tight">Strength</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface-variant text-xs font-semibold uppercase tracking-tight">Back</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between md:justify-end gap-8 border-t md:border-t-0 pt-4 md:pt-0">
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-outline mb-1 uppercase">Sets</p>
+<p class="font-h3 text-h3 text-on-background">4</p>
+</div>
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-outline mb-1 uppercase">Reps</p>
+<p class="font-h3 text-h3 text-on-background">12</p>
+</div>
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-outline mb-1 uppercase">Weight</p>
+<p class="font-h3 text-h3 text-on-background">25<span class="text-xs ml-1">kg</span></p>
+</div>
+<div class="flex items-center text-primary ml-2">
+<span class="material-symbols-outlined" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+</div>
+<!-- Exercise Item 2 -->
+<div class="group bg-white rounded-xl p-4 md:p-6 shadow-[0px_4px_20px_rgba(31,41,55,0.05)] border border-gray-100 hover:border-primary/30 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<div class="h-16 w-16 rounded-lg bg-surface-container flex items-center justify-center flex-shrink-0 overflow-hidden">
+<img class="h-full w-full object-cover" data-alt="person performing walking lunges on a gym floor with wooden textures" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2guhMUqqCub_VXeC_PzKCxiRBMMf8uXe7FhBlWfdy3U6XHBpyNXzQ08p1uFk0pbPaFuyTRD1fRTH14uoUWY2WW1GSX1mqOv2l76Xd2K2X9w0XJlm3MhmwlfEgD3AVrX2baptRRF6pzOmj7sk4j5RnyqrVt4gDwa1hQr0mAuiqgFRarBwvaCEd-Mp4OIsIrS2hCcPbdSF4MIC0y5kkMjMMJaKwS61Xktom2b4mTNXnddNDlzjVuohNUkMAzrZBh_FxASpsbOYdL_Mk"/>
+</div>
+<div>
+<h4 class="font-h3 text-h3 text-on-background">Walking Lunges</h4>
+<div class="flex gap-2 mt-1">
+<span class="px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed text-xs font-semibold uppercase tracking-tight">Conditioning</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface-variant text-xs font-semibold uppercase tracking-tight">Legs</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between md:justify-end gap-8 border-t md:border-t-0 pt-4 md:pt-0">
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-outline mb-1 uppercase">Sets</p>
+<p class="font-h3 text-h3 text-on-background">3</p>
+</div>
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-outline mb-1 uppercase">Reps</p>
+<p class="font-h3 text-h3 text-on-background">20</p>
+</div>
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-outline mb-1 uppercase">Weight</p>
+<p class="font-h3 text-h3 text-on-background">15<span class="text-xs ml-1">kg</span></p>
+</div>
+<div class="flex items-center text-primary ml-2">
+<span class="material-symbols-outlined" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+</div>
+<!-- Exercise Item 3 -->
+<div class="group bg-white rounded-xl p-4 md:p-6 shadow-[0px_4px_20px_rgba(31,41,55,0.05)] border border-gray-100 hover:border-primary/30 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<div class="h-16 w-16 rounded-lg bg-surface-container flex items-center justify-center flex-shrink-0 overflow-hidden">
+<img class="h-full w-full object-cover" data-alt="person doing barbell deadlifts with correct form in a professional medical fitness facility" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJfzRbQToZk3-X8qNxiEGXMhx-C1y_oOnvWOQzaLS0y4VEu3Yai_9S8j13VxbHs3sESVVhdKT5olXAcIfRE8io8En-vkbFpdqqbJvqiWIkin3Z8OcxpuXFfP7CEA4txyTCz0Dr99s__L3S3z-lioL5hOMqkz-Pj3cEo8JXBOdLRPOiZMxs6v-o9DubVrrq-wF2aAs6SKG2SakNthPeUBUpJ7PdrGfeckdaFB-uwrbgwveuuuss0VnXYYIeOE5JZgAi7Bm_k3_1jg83"/>
+</div>
+<div>
+<h4 class="font-h3 text-h3 text-on-background">Kettlebell Swings</h4>
+<div class="flex gap-2 mt-1">
+<span class="px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed text-xs font-semibold uppercase tracking-tight">Power</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface-variant text-xs font-semibold uppercase tracking-tight">Full Body</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between md:justify-end gap-8 border-t md:border-t-0 pt-4 md:pt-0">
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-outline mb-1 uppercase">Sets</p>
+<p class="font-h3 text-h3 text-on-background">5</p>
+</div>
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-outline mb-1 uppercase">Reps</p>
+<p class="font-h3 text-h3 text-on-background">15</p>
+</div>
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-outline mb-1 uppercase">Weight</p>
+<p class="font-h3 text-h3 text-on-background">24<span class="text-xs ml-1">kg</span></p>
+</div>
+<div class="flex items-center text-primary ml-2">
+<span class="material-symbols-outlined" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Footer -->
+<div class="flex flex-col md:flex-row gap-4 items-center justify-between border-t border-gray-100 pt-8 mt-8">
+<div class="text-center md:text-left">
+<p class="font-body-md text-body-md text-on-surface-variant">Workout duration: <strong class="workout-duration">54 minutes</strong></p>
+<p class="font-body-sm text-body-sm text-outline">Logged on Oct 24, 2023 at 08:45 AM</p>
+</div>
+<div class="flex gap-4 w-full md:w-auto">
+<button id="shareBtn" class="flex-1 md:flex-none px-6 py-3 rounded-lg border border-secondary text-secondary font-semibold hover:bg-secondary/5 transition-colors share-btn">
+            Share Result
+          </button>
+<button onclick="window.location.href='user_dashboard.html'" class="flex-1 md:flex-none px-10 py-3 rounded-lg bg-primary text-on-primary font-bold shadow-lg hover:bg-primary-container transition-all active:scale-[0.98]">
+            Finish Day
+          </button>
+</div>
+</div>
+
+<!-- Hidden Share Card -->
+<div id="share-card" style="position:fixed; left:-9999px; top:-9999px; width:1080px; height:1080px; background-color: #E1F5EE; color: #0D2A1E; font-family: 'Inter', sans-serif; display: flex; flex-direction: column; overflow: hidden; border: 1.5px solid #1D9E75;">
+    <!-- Teal Header Section -->
+    <div style="background-color: #1D9E75; padding: 60px 80px 40px 80px; color: white;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <div style="font-size: 48px; font-weight: 800; tracking-tight: -0.02em;">MedFit</div>
+            <div style="display: flex; gap: 12px;">
+                <div style="width: 16px; height: 16px; border-radius: 50%; background: white; opacity: 0.3;"></div>
+                <div style="width: 16px; height: 16px; border-radius: 50%; background: white; opacity: 0.6;"></div>
+                <div style="width: 16px; height: 16px; border-radius: 50%; background: white;"></div>
+            </div>
+        </div>
+        <div id="sc-workout-name" style="font-size: 32px; font-weight: 600; opacity: 0.9;">Strength & Conditioning</div>
+        <div style="font-size: 56px; font-weight: 800; margin-top: 10px;">Workout Complete</div>
+    </div>
+
+    <!-- White Stats Card -->
+    <div style="background: white; margin: -40px 80px 0 80px; padding: 48px; border-radius: 24px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 20;">
+        <div style="border-right: 1.5px solid #eee; padding-right: 60px; flex: 1; text-align: center;">
+            <div style="font-size: 20px; color: #8BB5A0; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;">Performance Score</div>
+            <div style="display: flex; align-items: baseline; justify-content: center; gap: 4px; margin-top: 10px;">
+                <span id="sc-score" style="font-size: 96px; font-weight: 900; color: #1D9E75; line-height: 1;">94</span>
+                <span style="font-size: 32px; color: #8BB5A0; font-weight: 700;">/100</span>
+            </div>
+        </div>
+        <div style="flex: 1; padding-left: 60px; display: flex; flex-direction: column; gap: 24px;">
+            <div>
+                <div style="font-size: 16px; color: #8BB5A0; font-weight: 600; text-transform: uppercase;">Duration</div>
+                <div style="display: flex; align-items: baseline; gap: 8px; margin-top: 4px;">
+                    <span id="sc-duration" style="font-size: 40px; font-weight: 800; color: #0D2A1E;">54</span>
+                    <span style="font-size: 20px; color: #8BB5A0; font-weight: 600;">min</span>
+                </div>
+            </div>
+            <div>
+                <div style="font-size: 16px; color: #8BB5A0; font-weight: 600; text-transform: uppercase;">Avg BPM</div>
+                <div style="display: flex; align-items: baseline; gap: 8px; margin-top: 4px;">
+                    <span id="sc-bpm" style="font-size: 40px; font-weight: 800; color: #0D2A1E;">142</span>
+                    <span style="font-size: 20px; color: #8BB5A0; font-weight: 600;">Peak 168</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Exercises List Section -->
+    <div id="sc-exercises" style="flex: 1; padding: 40px 80px; display: flex; flex-direction: column; gap: 16px;">
+        <!-- Rows will be injected here -->
+    </div>
+
+    <!-- Footer Section -->
+    <div style="padding: 40px 80px; display: flex; justify-content: space-between; align-items: center; border-top: 1.5px solid rgba(29,158,117,0.1);">
+        <div style="display: flex; align-items: center; gap: 12px;">
+            <div style="width: 32px; height: 32px; background: #1D9E75; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                <span style="color: white; font-weight: 900; font-size: 18px;">M</span>
+            </div>
+            <span style="font-size: 20px; font-weight: 600; color: #8BB5A0;">Tracked by MedFit AI</span>
+        </div>
+        <div id="sc-date" style="font-size: 20px; font-weight: 600; color: #8BB5A0;">May 1, 2026</div>
+    </div>
+</div>
+
+<script>
+function populateShareCard() {
+  // Workout name
+  const workoutName = document.querySelector('.font-body-lg.text-body-lg.text-on-surface-variant')?.textContent || 'Strength & Conditioning';
+  document.getElementById('sc-workout-name').textContent = workoutName;
+
+  // Top stats
+  document.getElementById('sc-score').textContent = document.querySelector('.font-display.text-display.text-primary')?.textContent || '94';
+  document.getElementById('sc-duration').textContent = document.querySelector('.workout-duration')?.textContent.match(/\d+/)[0] || '54';
+  
+  const bpmValue = document.querySelector('.bg-white.rounded-xl.p-md.shadow-\\[0px_4px_20px_rgba\\(31\\,41\\,55\\,0\\.05\\)\\]:last-of-type .font-h2.text-h2.text-on-background')?.textContent || '142';
+  document.getElementById('sc-bpm').textContent = bpmValue;
+
+  // Date
+  document.getElementById('sc-date').textContent = new Date().toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+
+  // Exercise rows
+  const exContainer = document.getElementById('sc-exercises');
+  exContainer.innerHTML = '';
+
+  const exerciseRows = document.querySelectorAll('.group.bg-white.rounded-xl.p-4');
+
+  exerciseRows.forEach((row, index) => {
+    if (index >= 4) return; // Limit to 4 to prevent overflow on the card
+    const name  = row.querySelector('h4')?.textContent  || 'Exercise';
+    const sets  = row.querySelector('.text-center:nth-child(1) .font-h3')?.textContent  || '—';
+    const reps  = row.querySelector('.text-center:nth-child(2) .font-h3')?.textContent  || '—';
+    const wt    = row.querySelector('.text-center:nth-child(3) .font-h3')?.textContent.replace('kg', '') || '';
+
+    const el = document.createElement('div');
+    el.style.cssText = `
+      background: #fff;
+      border-radius: 14px;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1.5px solid #C8EDE0;
+    `;
+    el.innerHTML = `
+      <div style="display:flex; align-items:center; gap:16px;">
+        <div style="width:14px; height:14px; border-radius:50%; background:#1D9E75; flex-shrink:0;"></div>
+        <span style="font-size:26px; font-weight:600; color:#0D2A1E;">${name}</span>
+      </div>
+      <div style="display:flex; gap:32px; align-items:center;">
+        <div style="text-align:center;">
+          <div style="font-size:28px; font-weight:800; color:#1D9E75; line-height:1;">${sets}</div>
+          <div style="font-size:14px; color:#8BB5A0; text-transform:uppercase; letter-spacing:0.8px; margin-top:2px;">Sets</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:28px; font-weight:800; color:#1D9E75; line-height:1;">${reps}</div>
+          <div style="font-size:14px; color:#8BB5A0; text-transform:uppercase; letter-spacing:0.8px; margin-top:2px;">Reps</div>
+        </div>
+        ${wt ? `
+        <div style="text-align:center;">
+          <div style="font-size:28px; font-weight:800; color:#1D9E75; line-height:1;">${wt}</div>
+          <div style="font-size:14px; color:#8BB5A0; text-transform:uppercase; letter-spacing:0.8px; margin-top:2px;">kg</div>
+        </div>` : ''}
+        <div style="width:36px; height:36px; border-radius:50%; background:#1D9E75;
+          display:flex; align-items:center; justify-content:center;
+          font-size:18px; color:#fff; font-weight:700;">✓</div>
+      </div>
+    `;
+    exContainer.appendChild(el);
+  });
+}
+
+document.getElementById('shareBtn').addEventListener('click', async () => {
+    populateShareCard();
+    const card = document.getElementById('share-card');
+    
+    const canvas = await html2canvas(card, {
+        width: 1080,
+        height: 1080,
+        scale: 1,
+        useCORS: true,
+        allowTaint: true,
+        backgroundColor: '#E1F5EE'
+    });
+
+    const link = document.createElement('a');
+    link.download = 'medfit-workout.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+});
+</script>
+</main>
+</div>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-6 py-3 flex justify-between items-center z-50">
+<a href="user_dashboard.html" class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-medium">Dashboard</span>
+</a>
+<a href="live_exercise.html" class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined" data-icon="fitness_center">fitness_center</span>
+<span class="text-[10px] font-medium">Exercises</span>
+</a>
+<a href="workout_summary.html" class="flex flex-col items-center gap-1 text-emerald-700">
+<span class="material-symbols-outlined" data-icon="history" style="font-variation-settings: 'FILL' 1;">history</span>
+<span class="text-[10px] font-bold">Workouts</span>
+</a>
+<a href="#" class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-[10px] font-medium">Settings</span>
+</a>
+</nav>
+</body></html>
